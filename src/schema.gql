@@ -1,0 +1,45 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type DetalleFacturaModel {
+  id: ID!
+  descripcion: String!
+  cantidad: Int!
+  precio: Float!
+}
+
+type FacturaModel {
+  id: ID!
+  numero: String!
+  fecha: DateTime!
+  total: Float!
+  detalles: [DetalleFacturaModel!]
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Query {
+  facturas: [FacturaModel!]!
+  factura(id: Int!): FacturaModel
+}
+
+type Mutation {
+  createFactura(input: CreateFacturaInput!): FacturaModel!
+}
+
+input CreateFacturaInput {
+  numero: String!
+  fecha: DateTime!
+  total: Float!
+  detalles: [CreateDetalleInput!]
+}
+
+input CreateDetalleInput {
+  descripcion: String!
+  cantidad: Int!
+  precio: Float!
+}
